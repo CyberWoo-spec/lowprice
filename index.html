@@ -1064,6 +1064,9 @@
     voiceRec = r;
     try {
       r.start();
+      // 시작 직후 바로 안내(권한 창이 뜨는 동안에도 ‘듣고 있습니다’ 표시). 오류·종료 이벤트가 오면 그에 맞게 바뀝니다.
+      setMicState(true);
+      showVoiceNote("listening", "듣고 있습니다…", "상품명을 말해 주세요. 예: ‘생수 2L 12병’. 다 말하면 자동으로 검색합니다.");
       voiceTimer = setTimeout(function () {
         if (voiceRec === r) { try { r.abort(); } catch (err) {} }
       }, 15000);
